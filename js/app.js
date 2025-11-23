@@ -46,7 +46,7 @@ peliculasDePrueba.forEach(peli => {
     // Agrega película a la lista enlazada, al grafo y al árbol AVL.
     catalogo.agregar(peli);
     grafo.agregarNodo(peli.hashID);
-    arbol.agregar(peli);
+    arbol.agregar(peli.hashID);
 
     // Crea relaciones de similitud por género entre películas
     catalogo.listar().forEach(p => {
@@ -226,19 +226,18 @@ function renderizarRecomendaciones(peliculas) {
 
 // --------- Devuelve las mejores películas recomendadas ----------
 function obtenerRecomendaciones(arbolAVL, max = 10) {
-    const idsRecomendadas = arbol.obtenerRecomendaciones(); // Solo hashIDs
-    let peliculasRecomendadas = idsRecomendadas
-        .map(id => catalogo.buscarPorHash(id))
-        .filter(p => p && p.puntaje > 0); // Filtra las existentes y con puntaje
+    // 1. Obtiene los IDs del AVL en orden
+    const idsRecomendadas = arbolAVL.obtenerRecomendaciones();
 
-    // Filtrar para dejar solo una instancia por hashID
+    // 2. Busca los objetos en el catálogo, filtra duplicados y puntaje
     const unicos = new Map();
-    peliculasRecomendadas.forEach(p => {
-        if (!unicos.has(p.hashID)) unicos.set(p.hashID, p);
+    idsRecomendadas.forEach(id => {
+        const peli = catalogo.buscarPorHash(id);
+        if (peli && peli.puntaje > 0 && !unicos.has(id)) {
+            unicos.set(id, peli);
+        }
     });
-    peliculasRecomendadas = Array.from(unicos.values());
-
-    peliculasRecomendadas = peliculasRecomendadas.sort((a, b) => b.puntaje - a.puntaje);
-    return peliculasRecomendadas.slice(0, max);
+    // 3. Listado final ordenado por puntaje
+    return Array.from(unicos.values()).sort((a, b) => b.puntaje - a.puntaje).slice(0, max);
 }
 
