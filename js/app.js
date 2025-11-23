@@ -132,8 +132,8 @@ function buscarPeliculas(catalogo, grafo, arbolAVL, textoBusqueda) {
 
     if (resultadoExacto) {
         resultadoExacto.puntaje += 1;
-        arbolAVL.eliminar(resultadoExacto); // Quita el nodo viejo del AVL
-        arbolAVL.agregar(resultadoExacto);  // Lo inserta actualizado
+        arbolAVL.eliminar(resultadoExacto.hashID); // Quita el nodo viejo del AVL
+        arbolAVL.agregar(resultadoExacto.hashID);  // Lo inserta actualizado
         return [resultadoExacto];
     } else {
         // Paso 2: similares por título parcial
@@ -177,8 +177,8 @@ function buscarPeliculas(catalogo, grafo, arbolAVL, textoBusqueda) {
         // Actualiza puntajes de similares e inserta en AVL
         similares.forEach(peli => {
             peli.puntaje += 1;
-            arbolAVL.eliminar(peli);
-            arbolAVL.agregar(peli);
+            arbolAVL.eliminar(peli.hashID);
+            arbolAVL.agregar(peli.hashID);
         });
 
         return similares; // Array de resultados similares
