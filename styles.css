@@ -1,0 +1,74 @@
+body {
+    background-color: #181818;
+    color: #e5e5e5;
+    font-family: 'Roboto', 'Arial', sans-serif;
+}
+
+nav.navbar {
+    background-color: #111;
+}
+
+.navbar-brand {
+    font-size: 2rem;
+    color: #e50914 !important;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h3, h5, .card-title {
+    color: #e5e5e5;
+}
+
+.card {
+    background: linear-gradient(160deg, #222 80%, #111 100%);
+    border: none;
+    box-shadow: 0 4px 16px 0 #111a;
+    color: #e5e5e5;
+}
+
+.card .card-title {
+    color: #e50914;
+    font-weight: bold;
+}
+
+.card .card-subtitle {
+    color: #aaa;
+}
+
+.btn-primary, .btn-success {
+    background-color: #e50914;
+    border-color: #e50914;
+}
+.btn-primary:hover, .btn-success:hover {
+    background-color: #b0060d;
+    border-color: #b0060d;
+}
+
+.list-group-item {
+    background: #232323;
+    color: #e5e5e5;
+    border: none;
+}
+
+input.form-control, select.form-control {
+    background: #121212;
+    color: #e5e5e5;
+    border: 1px solid #333;
+}
+
+.alert-info {
+    background-color: #221f1f;
+    color: #e50914;
+    border: none;
+}
+
+.alert-warning {
+    background: #272727;
+    color: #fff;
+    border: none;
+}
+
+::-webkit-input-placeholder { color: #aaa; }
+::-moz-placeholder { color: #aaa; }
+:-ms-input-placeholder { color: #aaa; }
+::placeholder { color: #aaa; }
